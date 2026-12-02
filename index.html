@@ -20,9 +20,9 @@
       --red: #ef4444;
       --red-bg: rgba(239, 68, 68, 0.16);
       --amber: #f59e0b;
-      --amber-bg: rgba(245, 158, 11, 0.16);
+      --amber-bg: rgba(245, 158, 11, 0.18);
       --blue: #3b82f6;
-      --blue-bg: rgba(59, 130, 246, 0.18);
+      --blue-bg: rgba(59, 130, 246, 0.2);
       --purple: #a855f7;
       --purple-bg: rgba(168, 85, 247, 0.18);
     }
@@ -41,13 +41,45 @@
     }
 
     .app {
+      position: relative;
       display: flex;
       flex-direction: column;
       height: 100dvh;
       max-width: 520px;
       margin: 0 auto;
       padding: env(safe-area-inset-top, 6px) 8px env(safe-area-inset-bottom, 8px);
-      gap: 6px;
+      gap: 5px;
+    }
+
+    /* Toast Banner for New Round / New Shoe */
+    .toast {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 8px) + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-130%);
+      background: #065f46;
+      border: 1.5px solid #34d399;
+      color: #ecfdf5;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
+      z-index: 100;
+      white-space: nowrap;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+    .toast.shoe-toast {
+      background: #78350f;
+      border-color: #fbbf24;
+      color: #fef3c7;
     }
 
     /* Top Bar */
@@ -55,32 +87,33 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 5px;
     }
     .bankroll-pill {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 6px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 10px;
+      border-radius: 9px;
+      padding: 5px 9px;
       cursor: pointer;
       flex: 1;
       min-width: 0;
     }
-    .bankroll-val { font-weight: 800; font-size: 15px; color: var(--green); }
-    .bankroll-sub { font-size: 11px; color: var(--muted); white-space: nowrap; }
+    .bankroll-val { font-weight: 800; font-size: 14px; color: var(--green); }
+    .bankroll-sub { font-size: 10px; color: var(--muted); white-space: nowrap; }
     .bankroll-sub.warn { color: var(--amber); font-weight: 700; }
 
     .top-btn {
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--text);
-      border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 12px;
-      font-weight: 700;
+      border-radius: 9px;
+      padding: 7px 9px;
+      font-size: 11px;
+      font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -91,17 +124,17 @@
     .hud-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
+      gap: 4px;
     }
     .stat-box {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 5px 6px;
+      border-radius: 8px;
+      padding: 4px 5px;
       text-align: center;
     }
-    .stat-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); }
-    .stat-val { font-size: 16px; font-weight: 800; margin-top: 1px; }
+    .stat-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); }
+    .stat-val { font-size: 15px; font-weight: 800; margin-top: 1px; }
     .tc-pos { color: var(--green); }
     .tc-neg { color: var(--red); }
     .tc-zero { color: var(--text); }
@@ -111,18 +144,18 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 5px 8px;
+      padding: 4px 8px;
     }
     .pen-head {
       display: flex;
       justify-content: space-between;
       font-size: 10px;
       color: var(--muted);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
     .pen-track {
       position: relative;
-      height: 7px;
+      height: 6px;
       background: #0c0f17;
       border-radius: 99px;
       overflow: hidden;
@@ -147,29 +180,43 @@
       opacity: 0.85;
     }
 
-    /* Bet & Strategy Banner */
+    /* Strategy & Round Banner */
     .strategy-box {
       background: var(--card-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 10px;
+      border-radius: 11px;
+      padding: 7px 10px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .strategy-box.new-round-glow {
+      border-color: var(--green);
+      box-shadow: 0 0 0 1px var(--green), inset 0 0 18px rgba(16, 185, 129, 0.14);
     }
     .bet-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       border-bottom: 1px solid rgba(255,255,255,0.06);
-      padding-bottom: 5px;
+      padding-bottom: 4px;
     }
-    .bet-main { font-size: 14px; font-weight: 800; }
+    .round-pill {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      letter-spacing: 0.4px;
+    }
+    .bet-main { font-size: 13px; font-weight: 800; }
     .bet-badge {
       font-size: 10px;
       font-weight: 800;
-      padding: 3px 7px;
+      padding: 2px 7px;
       border-radius: 99px;
       text-transform: uppercase;
       letter-spacing: 0.4px;
@@ -185,18 +232,19 @@
       gap: 8px;
     }
     .move-action {
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 900;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       line-height: 1.1;
     }
+    .move-NEW { color: var(--green); font-size: 17px; }
     .move-HIT { color: var(--blue); }
     .move-STAND { color: var(--green); }
     .move-DOUBLE { color: var(--amber); }
     .move-SPLIT { color: var(--purple); }
     .move-SURRENDER, .move-BUST { color: var(--red); }
     .move-BLACKJACK { color: #fde047; }
-    .move-WAIT { color: var(--muted); font-size: 15px; }
+    .move-WAIT { color: #cbd5e1; font-size: 15px; }
 
     .move-reason {
       font-size: 11px;
@@ -211,9 +259,9 @@
       border: 1px solid var(--purple);
       border-radius: 5px;
       padding: 1px 5px;
-      font-size: 10px;
-      font-weight: 700;
-      margin-bottom: 2px;
+      font-size: 9px;
+      font-weight: 800;
+      margin-bottom: 1px;
     }
     .ins-alert {
       background: var(--amber-bg);
@@ -222,171 +270,184 @@
       font-size: 11px;
       font-weight: 800;
       text-align: center;
-      padding: 4px 6px;
-      border-radius: 7px;
+      padding: 3px 6px;
+      border-radius: 6px;
       animation: pulse 1.2s infinite;
     }
     @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.55; } }
 
-    /* Table Strip */
-    .seat-bar {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .seat-controls {
+    /* Compact Seat Config Strip */
+    .seat-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 11px;
-      color: var(--muted);
+      gap: 4px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 4px 6px;
     }
-    .seat-controls select {
+    .seat-toggles {
+      display: flex;
+      gap: 3px;
+      flex: 1;
+    }
+    .st-chip {
+      flex: 1;
+      background: #0c0f17;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 5px;
+      padding: 3px 0;
+      font-size: 10px;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+    }
+    .st-chip.on { background: #1e293b; color: #e2e8f0; border-color: #475569; }
+    .st-chip.me { background: var(--blue-bg); color: #93c5fd; border-color: var(--blue); }
+    .seat-selects {
+      display: flex;
+      gap: 3px;
+    }
+    .seat-selects select {
       background: var(--card-2);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 2px 6px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-    .seats-row {
-      display: grid;
-      gap: 4px;
-    }
-    .seat-btn {
-      background: #0d1018;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      border-radius: 7px;
-      padding: 5px 0;
-      font-size: 11px;
-      font-weight: 700;
-      text-align: center;
-      cursor: pointer;
-      position: relative;
-    }
-    .seat-btn.active { background: #1e293b; color: var(--text); border-color: #475569; }
-    .seat-btn.me { background: var(--blue-bg); color: #93c5fd; border-color: var(--blue); }
-    .seat-btn.turn {
-      box-shadow: 0 0 0 2px var(--amber);
-      border-color: var(--amber);
-      color: #fff;
+      border-radius: 5px;
+      padding: 2px 4px;
+      font-size: 10px;
+      font-weight: 800;
     }
 
-    /* Hands Display */
-    .hands-panel {
+    /* ALL PLAYERS + DEALER LIVE HANDS GRID */
+    .table-grid {
       display: grid;
-      grid-template-columns: 1fr 1.6fr;
-      gap: 6px;
-      min-height: 58px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      align-content: start;
     }
-    .hand-card {
+    .player-box {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 8px;
+      border-radius: 8px;
+      padding: 4px 6px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-height: 48px;
+      cursor: pointer;
+      transition: border-color 0.12s ease, background 0.12s ease;
     }
-    .hand-card.turn-box { border-color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber); }
-    .hand-title {
+    .player-box.is-me {
+      background: rgba(59, 130, 246, 0.08);
+      border-color: rgba(59, 130, 246, 0.5);
+    }
+    .player-box.is-dealer {
+      background: rgba(245, 158, 11, 0.06);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+    .player-box.active-target {
+      border: 1.5px solid var(--amber);
+      box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.11);
+    }
+    .pb-head {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       font-size: 10px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--muted);
-      text-transform: uppercase;
     }
-    .cards-line {
+    .player-box.is-me .pb-head { color: #93c5fd; }
+    .player-box.is-dealer .pb-head { color: #fcd34d; }
+    .pb-total {
+      font-size: 10px;
+      font-weight: 900;
+      padding: 0 4px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+    }
+    .pb-total.bust { background: var(--red-bg); color: #fca5a5; }
+    .pb-total.bj { background: var(--amber-bg); color: #fde047; }
+    .pb-cards {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px;
-      margin-top: 4px;
+      gap: 3px;
+      margin-top: 3px;
       align-items: center;
+      min-height: 19px;
     }
-    .chip {
+    .mini-card {
       background: #f8fafc;
       color: #0f172a;
       font-weight: 900;
-      font-size: 12px;
-      padding: 2px 6px;
-      border-radius: 5px;
-      min-width: 22px;
+      font-size: 11px;
+      padding: 1px 4px;
+      border-radius: 4px;
+      min-width: 17px;
       text-align: center;
+      line-height: 1.2;
     }
-    .chip.ace { background: #fef08a; }
-    .split-tabs {
-      display: flex;
-      gap: 4px;
-      margin-bottom: 3px;
-    }
-    .split-tab {
+    .mini-card.ace { background: #fef08a; }
+    .mini-card.ten { background: #e0e7ff; }
+    .empty-dash {
       font-size: 10px;
-      padding: 2px 6px;
-      border-radius: 5px;
+      color: #475569;
+    }
+    .split-mini-tabs {
+      display: flex;
+      gap: 3px;
+      margin-top: 2px;
+    }
+    .smt {
+      font-size: 9px;
+      padding: 1px 4px;
+      border-radius: 4px;
       background: var(--card-2);
       border: 1px solid var(--border);
       color: var(--muted);
-      cursor: pointer;
-      font-weight: 700;
-    }
-    .split-tab.active { border-color: var(--blue); color: #fff; background: var(--blue-bg); }
-
-    /* Routing Tabs (Phase 2) / Prompt (Phase 1) */
-    .route-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 5px;
-    }
-    .route-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      border-radius: 8px;
-      padding: 7px 4px;
-      font-size: 11px;
       font-weight: 800;
-      cursor: pointer;
-      text-align: center;
     }
-    .route-btn.active {
-      background: var(--blue-bg);
-      border-color: var(--blue);
-      color: #fff;
-    }
-    .deal-banner {
+    .smt.on { border-color: var(--blue); color: #fff; background: var(--blue-bg); }
+
+    /* Phase / Target Strip */
+    .phase-bar {
       background: var(--amber-bg);
       border: 1px solid var(--amber);
       color: #fde68a;
       border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 12px;
+      padding: 5px 9px;
+      font-size: 11px;
       font-weight: 800;
       display: flex;
       justify-content: space-between;
       align-items: center;
+    }
+    .phase-bar.action-mode {
+      background: var(--blue-bg);
+      border-color: var(--blue);
+      color: #dbeafe;
     }
 
     /* Keypad */
     .keypad {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin-top: auto;
+      gap: 5px;
     }
     .key {
       background: var(--card-2);
       border: 1px solid var(--border);
       color: var(--text);
-      border-radius: 10px;
-      height: 50px;
-      font-size: 18px;
+      border-radius: 9px;
+      height: 46px;
+      font-size: 17px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
@@ -406,7 +467,7 @@
     /* Bottom Utility Actions */
     .util-row {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr 1.2fr;
+      grid-template-columns: 0.9fr 0.9fr 1.15fr 1.15fr;
       gap: 5px;
     }
     .util-btn {
@@ -414,7 +475,7 @@
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 9px;
-      padding: 10px 4px;
+      padding: 9px 4px;
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
@@ -423,6 +484,7 @@
     .util-btn:disabled { opacity: 0.35; pointer-events: none; }
     .util-btn.primary { background: var(--green-bg); border-color: var(--green); color: #6ee7b7; }
     .util-btn.purple { background: var(--purple-bg); border-color: var(--purple); color: #d8b4fe; }
+    .util-btn.amber { background: var(--amber-bg); border-color: var(--amber); color: #fde68a; }
     .util-btn:active { transform: scale(0.96); }
 
     /* Modals */
@@ -541,15 +603,16 @@
 </head>
 <body>
 <div class="app">
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBanner" class="toast">▶ NEW ROUND #1 STARTED — PLACE ₱50 BET</div>
+
   <!-- TOP BAR -->
   <div class="topbar">
     <div class="bankroll-pill" onclick="openModal('settingsModal')">
-      <div>
-        <div class="bankroll-val" id="bankrollDisplay">₱1,000</div>
-        <div class="bankroll-sub" id="unitsDisplay">20u • Min ₱50 / Max ₱500</div>
-      </div>
+      <div class="bankroll-val" id="bankrollDisplay">₱1,000</div>
+      <div class="bankroll-sub" id="unitsDisplay">20u • ₱50–₱500</div>
     </div>
-    <button class="top-btn accent" onclick="openModal('shoeModal')">SHOE / MID</button>
+    <button class="top-btn accent" onclick="openModal('shoeModal')">NEW SHOE</button>
     <button class="top-btn" onclick="openModal('settingsModal')">RULES ⚙</button>
   </div>
 
@@ -576,7 +639,7 @@
   <!-- PENETRATION -->
   <div class="pen-wrap">
     <div class="pen-head">
-      <span id="penLabel">Shoe Penetration: 0% (Fresh)</span>
+      <span id="penLabel">Penetration: 0% (Fresh)</span>
       <span>Cut ≈ 50%</span>
     </div>
     <div class="pen-track">
@@ -587,62 +650,40 @@
   </div>
 
   <!-- STRATEGY & BET BANNER -->
-  <div class="strategy-box">
+  <div class="strategy-box" id="strategyBox">
     <div class="bet-row">
-      <div class="bet-main" id="betRecText">BET: ₱50 (1x)</div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <span class="round-pill" id="roundBadge">ROUND #1</span>
+        <span class="bet-main" id="betRecText">BET: ₱50 (1x)</span>
+      </div>
       <div class="bet-badge badge-sit" id="wongBadge">SIT OUT / MIN</div>
     </div>
     <div id="insAlert" class="ins-alert" style="display:none;">⚡ DEALER ACE & TC ≥ +3 — TAKE INSURANCE ⚡</div>
     <div class="move-row">
-      <div class="move-action move-WAIT" id="moveAction">READY TO DEAL</div>
-      <div class="move-reason" id="moveReason">Tap cards left-to-right</div>
+      <div class="move-action move-NEW" id="moveAction">NEW ROUND #1</div>
+      <div class="move-reason" id="moveReason">Place bet &amp; tap S1's 1st card</div>
     </div>
   </div>
 
-  <!-- SEATS -->
-  <div class="seat-bar">
-    <div class="seat-controls">
-      <span>Tap seat = On/Off (<span id="activeCountLabel">5</span> active)</span>
-      <div style="display:flex; gap:5px; align-items:center;">
-        <select id="seatTotalSelect" onchange="changeTotalSeats(this.value)">
-          <option value="7">7 Seats</option>
-          <option value="8">8 Seats</option>
-        </select>
-        <select id="mySeatSelect" onchange="changeMySeat(this.value)"></select>
-      </div>
-    </div>
-    <div class="seats-row" id="seatsRow"></div>
-  </div>
-
-  <!-- DEALER & MY HAND -->
-  <div class="hands-panel">
-    <div class="hand-card" id="dealerBox">
-      <div class="hand-title">
-        <span>Dealer</span>
-        <span id="dealerTotal">—</span>
-      </div>
-      <div class="cards-line" id="dealerCards"></div>
-    </div>
-    <div class="hand-card" id="myHandBox">
-      <div class="hand-title">
-        <span id="myHandLabel">My Hand (S5)</span>
-        <span id="myHandTotal">—</span>
-      </div>
-      <div class="split-tabs" id="splitTabs" style="display:none;"></div>
-      <div class="cards-line" id="myCards"></div>
+  <!-- SEAT TOGGLE STRIP -->
+  <div class="seat-strip">
+    <div class="seat-toggles" id="seatToggles"></div>
+    <div class="seat-selects">
+      <select id="seatTotalSelect" onchange="changeTotalSeats(this.value)">
+        <option value="7">7S</option>
+        <option value="8">8S</option>
+      </select>
+      <select id="mySeatSelect" onchange="changeMySeat(this.value)"></select>
     </div>
   </div>
 
-  <!-- PHASE INDICATOR / ROUTING -->
-  <div id="dealPrompt" class="deal-banner">
-    <span id="dealPromptText">DEAL PASS 1 → Seat 1</span>
-    <span id="dealProgress" style="font-size:11px; opacity:0.85;">1 / 11</span>
-  </div>
+  <!-- ALL PLAYERS + DEALER HANDS GRID -->
+  <div class="table-grid" id="tableGrid"></div>
 
-  <div id="routeBar" class="route-bar" style="display:none;">
-    <button class="route-btn" id="routeTABLE" onclick="setActionTarget('TABLE')">TABLE HIT</button>
-    <button class="route-btn" id="routeME" onclick="setActionTarget('ME')">MY HAND</button>
-    <button class="route-btn" id="routeDEALER" onclick="setActionTarget('DEALER')">DEALER</button>
+  <!-- PHASE / TARGET BAR -->
+  <div class="phase-bar" id="phaseBar">
+    <span id="phaseText">DEAL PASS 1 → S1</span>
+    <span id="phaseSub">1 / 11</span>
   </div>
 
   <!-- CARD KEYPAD -->
@@ -663,7 +704,7 @@
   <div class="util-row">
     <button class="util-btn" id="undoBtn" onclick="undo()">UNDO</button>
     <button class="util-btn purple" id="splitBtn" onclick="splitHand()" disabled>SPLIT</button>
-    <button class="util-btn" onclick="skipNextRound()">SKIP / NEW</button>
+    <button class="util-btn amber" onclick="startNewRound(true)">NEW ROUND</button>
     <button class="util-btn primary" onclick="openSettleModal()">SETTLE ₱</button>
   </div>
 </div>
@@ -672,17 +713,17 @@
 <div class="modal-backdrop" id="shoeModal">
   <div class="modal">
     <div class="modal-head">
-      <div class="modal-title">Shoe Reset / Mid-Shoe Entry</div>
+      <div class="modal-title">New Shoe / Mid-Shoe Entry</div>
       <button class="close-btn" onclick="closeModal('shoeModal')">✕</button>
     </div>
     <p style="font-size:12px; color:var(--muted); margin:0 0 10px;">
-      Joining an active table? Select roughly how many <b>unseen decks</b> are already in the discard tray. Running Count starts at 0 and True Count divides by all remaining unseen decks (shoe + unseen discards) to keep the math exact.
+      Starting a fresh shoe or joining mid-table? Select how many <b>unseen decks</b> are already in the discard tray. Running Count resets to 0 and Round resets to #1.
     </p>
     <div class="field">
       <label>Unseen Decks Already Dealt (Discard Tray)</label>
       <div class="chip-grid" id="midDeckGrid"></div>
     </div>
-    <button class="full-btn" onclick="applyShoeReset()">APPLY &amp; START TRACKING</button>
+    <button class="full-btn" onclick="applyShoeReset()">START NEW SHOE</button>
   </div>
 </div>
 
@@ -741,7 +782,7 @@
 <div class="modal-backdrop" id="settleModal">
   <div class="modal">
     <div class="modal-head">
-      <div class="modal-title">Settle Round &amp; Next Hand</div>
+      <div class="modal-title">Settle Round #<span id="settleRoundNum">1</span> &amp; Start Next</div>
       <button class="close-btn" onclick="closeModal('settleModal')">✕</button>
     </div>
     <div class="field">
@@ -761,7 +802,7 @@
 </div>
 
 <script>
-  const STORAGE_KEY = 'bj_hilo_assistant_v1';
+  const STORAGE_KEY = 'bj_hilo_assistant_v2';
 
   const defaultConfig = {
     bankroll: 1000,
@@ -774,19 +815,22 @@
     surrender: false,
     totalSeats: 7,
     occupied: [true, true, true, true, true, false, false, false],
-    mySeat: 4 // 0-indexed => Seat 5 from left
+    mySeat: 4 // 0-indexed => S5 from left
   };
 
   let config = loadConfig();
 
   let state = {
+    roundNumber: 1,
+    justStarted: true,
     runningCount: 0,
     seenCards: 0,
     preDealtDecks: 0,
     phase: 'DEAL', // 'DEAL' | 'ACTION'
     dealStep: 0,
-    actionTarget: 'TABLE', // 'TABLE' | 'ME' | 'DEALER'
+    actionTarget: 'ME', // 'ME' | 'DEALER' | 'SEAT_0'..'SEAT_7'
     dealerCards: [],
+    seatCards: [[], [], [], [], [], [], [], []],
     myHands: [{ cards: [] }],
     activeHandIdx: 0,
     roundBet: 50
@@ -794,6 +838,7 @@
 
   let undoStack = [];
   let selectedMidDecks = 0;
+  let toastTimer = null;
 
   function loadConfig() {
     try {
@@ -822,6 +867,17 @@
     if (navigator.vibrate) navigator.vibrate(ms);
   }
 
+  function showToast(msg, isShoe = false) {
+    const el = document.getElementById('toastBanner');
+    el.textContent = msg;
+    el.classList.toggle('shoe-toast', isShoe);
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      el.classList.remove('show');
+    }, 2400);
+  }
+
   // --- MATH HELPERS ---
   function hiLoValue(rank) {
     if (['2','3','4','5','6'].includes(rank)) return 1;
@@ -847,7 +903,8 @@
     return {
       total,
       isSoft: aces > 0,
-      isBust: total > 21
+      isBust: total > 21,
+      isBJ: cards.length === 2 && total === 21
     };
   }
 
@@ -889,7 +946,12 @@
     } else {
       clamped = Math.min(clamped, config.bankroll);
     }
-    return { amount: Math.round(clamped), mult: (clamped / config.minBet).toFixed(1).replace(/\.0$/, ''), status, badgeClass };
+    return {
+      amount: Math.round(clamped),
+      mult: (clamped / config.minBet).toFixed(1).replace(/\.0$/, ''),
+      status,
+      badgeClass
+    };
   }
 
   // --- DEAL QUEUE ---
@@ -910,6 +972,29 @@
     return q;
   }
 
+  // --- ROUND LIFECYCLE ---
+  function resetRoundState(incrementRound) {
+    if (incrementRound) state.roundNumber += 1;
+    state.justStarted = true;
+    state.phase = 'DEAL';
+    state.dealStep = 0;
+    state.actionTarget = 'ME';
+    state.dealerCards = [];
+    state.seatCards = [[], [], [], [], [], [], [], []];
+    state.myHands = [{ cards: [] }];
+    state.activeHandIdx = 0;
+    state.roundBet = getRecommendedBet(getTrueCount()).amount;
+  }
+
+  function startNewRound(withSnapshot = true) {
+    vibrate(14);
+    if (withSnapshot) snapshot();
+    resetRoundState(true);
+    const rec = getRecommendedBet(getTrueCount());
+    showToast(`▶ NEW ROUND #${state.roundNumber} STARTED — BET ₱${rec.amount.toLocaleString()}`);
+    render();
+  }
+
   // --- CARD INPUT ---
   function inputCard(rank) {
     vibrate(10);
@@ -918,6 +1003,7 @@
     if (state.phase === 'DEAL' && state.dealStep === 0) {
       state.roundBet = getRecommendedBet(getTrueCount()).amount;
     }
+    state.justStarted = false;
 
     state.runningCount += hiLoValue(rank);
     state.seenCards += 1;
@@ -930,14 +1016,15 @@
           state.dealerCards.push(rank);
         } else if (target.isMe) {
           state.myHands[0].cards.push(rank);
+        } else {
+          state.seatCards[target.seat].push(rank);
         }
       }
       state.dealStep += 1;
       if (state.dealStep >= q.length) {
         state.phase = 'ACTION';
-        const active = getActiveSeats();
-        const hasBeforeMe = active.some(s => s < config.mySeat);
-        state.actionTarget = hasBeforeMe ? 'TABLE' : 'ME';
+        const activeBefore = getActiveSeats().filter(s => s < config.mySeat);
+        state.actionTarget = activeBefore.length > 0 ? ('SEAT_' + activeBefore[0]) : 'ME';
       }
     } else {
       if (state.actionTarget === 'ME') {
@@ -949,6 +1036,9 @@
         }
       } else if (state.actionTarget === 'DEALER') {
         state.dealerCards.push(rank);
+      } else if (state.actionTarget.startsWith('SEAT_')) {
+        const sIdx = parseInt(state.actionTarget.split('_')[1], 10);
+        state.seatCards[sIdx].push(rank);
       }
     }
 
@@ -957,13 +1047,16 @@
 
   function setActionTarget(target) {
     vibrate(8);
-    state.actionTarget = target;
-    render();
+    if (state.phase === 'ACTION') {
+      state.actionTarget = target;
+      render();
+    }
   }
 
-  function selectSplitHand(idx) {
+  function selectSplitHand(idx, e) {
+    if (e) e.stopPropagation();
     state.activeHandIdx = idx;
-    state.actionTarget = 'ME';
+    if (state.phase === 'ACTION') state.actionTarget = 'ME';
     render();
   }
 
@@ -979,31 +1072,44 @@
     render();
   }
 
-  function nextRoundInternal() {
-    state.phase = 'DEAL';
-    state.dealStep = 0;
-    state.actionTarget = 'TABLE';
-    state.dealerCards = [];
-    state.myHands = [{ cards: [] }];
-    state.activeHandIdx = 0;
-    state.roundBet = getRecommendedBet(getTrueCount()).amount;
-  }
-
-  function skipNextRound() {
-    vibrate(12);
-    snapshot();
-    nextRoundInternal();
-    render();
-  }
-
   // --- STRATEGY ENGINE (BASIC STRATEGY + ILLUSTRIOUS 18 & FAB 4) ---
   function getStrategy() {
     const hand = state.myHands[state.activeHandIdx];
     const dCard = state.dealerCards[0];
     const tc = getTrueCount();
 
+    if (state.justStarted && state.seenCards === 0 && state.dealStep === 0) {
+      const firstSeat = getActiveSeats()[0];
+      return {
+        action: 'NEW',
+        label: `NEW ROUND #${state.roundNumber}`,
+        reason: `Place bet & tap S${firstSeat + 1}'s 1st card`,
+        isDev: false
+      };
+    }
+
+    if (state.justStarted && state.dealStep === 0) {
+      const firstSeat = getActiveSeats()[0];
+      return {
+        action: 'NEW',
+        label: `ROUND #${state.roundNumber} READY`,
+        reason: `New hand! Tap S${firstSeat + 1}'s 1st card`,
+        isDev: false
+      };
+    }
+
     if (!hand || hand.cards.length < 2 || !dCard) {
-      return { action: 'WAIT', label: state.phase === 'DEAL' ? 'DEALING...' : 'ADD CARD', reason: 'Need 2 player cards + Dealer upcard', isDev: false };
+      const q = buildDealQueue();
+      const cur = q[state.dealStep];
+      const nextLabel = cur
+        ? (cur.type === 'dealer' ? 'Dealer upcard' : (cur.isMe ? `Your Pass ${cur.pass} card` : `S${cur.seat + 1} Pass ${cur.pass}`))
+        : 'Add missing card';
+      return {
+        action: 'WAIT',
+        label: 'DEALING CARDS...',
+        reason: `Next: ${nextLabel}`,
+        isDev: false
+      };
     }
 
     const ev = evalHand(hand.cards);
@@ -1014,8 +1120,8 @@
     const canSurrender = isInitialTwo && isFirstHand && config.surrender;
     const isPair = isInitialTwo && state.myHands.length < 4 && cardNumeric(hand.cards[0]) === cardNumeric(hand.cards[1]);
 
-    if (ev.isBust) return { action: 'BUST', label: 'BUST (' + ev.total + ')', reason: 'Hand exceeded 21', isDev: false };
-    if (isInitialTwo && isFirstHand && ev.total === 21) return { action: 'BLACKJACK', label: 'BLACKJACK!', reason: 'Natural 21', isDev: false };
+    if (ev.isBust) return { action: 'BUST', label: 'BUST (' + ev.total + ')', reason: 'Tap DEALER or SETTLE ₱ when done', isDev: false };
+    if (isInitialTwo && isFirstHand && ev.total === 21) return { action: 'BLACKJACK', label: 'BLACKJACK!', reason: 'Natural 21 • Tap SETTLE ₱ after dealer', isDev: false };
     if (ev.total === 21) return { action: 'STAND', label: 'STAND (21)', reason: 'Reached 21', isDev: false };
 
     // --- FAB 4 SURRENDER DEVIATIONS ---
@@ -1121,7 +1227,7 @@
     config.occupied[idx] = !config.occupied[idx];
     persistConfig();
     if (state.phase === 'DEAL' && state.dealStep === 0) render();
-    else { nextRoundInternal(); render(); }
+    else { resetRoundState(false); render(); }
   }
 
   function changeTotalSeats(val) {
@@ -1129,7 +1235,7 @@
     if (config.mySeat >= config.totalSeats) config.mySeat = config.totalSeats - 1;
     config.occupied[config.mySeat] = true;
     persistConfig();
-    nextRoundInternal();
+    resetRoundState(false);
     render();
   }
 
@@ -1137,7 +1243,7 @@
     config.mySeat = parseInt(val, 10);
     config.occupied[config.mySeat] = true;
     persistConfig();
-    nextRoundInternal();
+    resetRoundState(false);
     render();
   }
 
@@ -1181,11 +1287,13 @@
   function applyShoeReset() {
     vibrate(20);
     undoStack = [];
+    state.roundNumber = 1;
     state.runningCount = 0;
     state.seenCards = 0;
     state.preDealtDecks = selectedMidDecks;
-    nextRoundInternal();
+    resetRoundState(false);
     closeModal('shoeModal');
+    showToast(`🔄 NEW SHOE STARTED (ROUND #1) — BET ₱${state.roundBet}`, true);
     render();
   }
 
@@ -1204,6 +1312,7 @@
   }
 
   function openSettleModal() {
+    document.getElementById('settleRoundNum').textContent = state.roundNumber;
     document.getElementById('settleBetInput').value = state.roundBet || getRecommendedBet(getTrueCount()).amount;
     openModal('settleModal');
   }
@@ -1211,12 +1320,23 @@
   function settleRound(mult) {
     vibrate(18);
     const bet = Math.max(0, parseFloat(document.getElementById('settleBetInput').value) || 0);
-    config.bankroll = Math.max(0, Math.round(config.bankroll + bet * mult));
+    const delta = Math.round(bet * mult);
+    config.bankroll = Math.max(0, config.bankroll + delta);
     persistConfig();
     snapshot();
-    nextRoundInternal();
+    resetRoundState(true);
     closeModal('settleModal');
+    const signStr = delta > 0 ? `+₱${delta}` : (delta < 0 ? `-₱${Math.abs(delta)}` : 'PUSH');
+    showToast(`${signStr} • ▶ NEW ROUND #${state.roundNumber} STARTED`);
     render();
+  }
+
+  function renderCardsHtml(cards) {
+    if (!cards.length) return '<span class="empty-dash">—</span>';
+    return cards.map(c => {
+      const cls = c === 'A' ? 'ace' : (c === '10' ? 'ten' : '');
+      return `<span class="mini-card ${cls}">${c}</span>`;
+    }).join('');
   }
 
   // --- RENDER ---
@@ -1253,11 +1373,15 @@
     document.getElementById('penSeen').style.width = seenPct + '%';
     document.getElementById('penLabel').textContent = `Penetration: ${totPct}%` + (state.preDealtDecks > 0 ? ` (Mid +${state.preDealtDecks}d)` : ' (Fresh)');
 
-    // Bet Recommendation
+    // Round & Bet Recommendation
+    document.getElementById('roundBadge').textContent = `ROUND #${state.roundNumber}`;
     document.getElementById('betRecText').textContent = `BET: ₱${rec.amount.toLocaleString()} (${rec.mult}x)`;
     const wb = document.getElementById('wongBadge');
     wb.textContent = rec.status;
     wb.className = 'bet-badge ' + rec.badgeClass;
+
+    // Glow on new round start
+    document.getElementById('strategyBox').classList.toggle('new-round-glow', state.justStarted);
 
     // Insurance Alert
     const showIns = state.dealerCards[0] === 'A' && tc >= 3;
@@ -1270,63 +1394,88 @@
     moveEl.className = 'move-action move-' + strat.action;
     document.getElementById('moveReason').innerHTML = (strat.isDev ? '<span class="dev-tag">DEVIATION</span><br>' : '') + strat.reason;
 
-    // Seats
+    // Compact Seat Toggles
+    document.getElementById('seatTotalSelect').value = config.totalSeats;
+    const mySeatSel = document.getElementById('mySeatSelect');
+    mySeatSel.innerHTML = Array.from({ length: config.totalSeats }, (_, i) =>
+      `<option value="${i}" ${i === config.mySeat ? 'selected' : ''}>Me:S${i + 1}</option>`
+    ).join('');
+
+    const seatToggles = document.getElementById('seatToggles');
+    seatToggles.innerHTML = Array.from({ length: config.totalSeats }, (_, i) => {
+      const isMe = i === config.mySeat;
+      const isOn = config.occupied[i] || isMe;
+      return `<button class="st-chip ${isOn ? 'on' : ''} ${isMe ? 'me' : ''}" onclick="toggleSeat(${i})">${isMe ? '★' + (i + 1) : 'S' + (i + 1)}</button>`;
+    }).join('');
+
+    // ALL PLAYERS + DEALER LIVE HANDS GRID
     const q = buildDealQueue();
     const currentDeal = state.phase === 'DEAL' ? q[state.dealStep] : null;
     const activeSeats = getActiveSeats();
-    document.getElementById('activeCountLabel').textContent = activeSeats.length;
-    document.getElementById('seatTotalSelect').value = config.totalSeats;
 
-    const mySeatSel = document.getElementById('mySeatSelect');
-    mySeatSel.innerHTML = Array.from({ length: config.totalSeats }, (_, i) =>
-      `<option value="${i}" ${i === config.mySeat ? 'selected' : ''}>Me: S${i + 1}</option>`
-    ).join('');
+    const cardsHtml = [];
 
-    const seatsRow = document.getElementById('seatsRow');
-    seatsRow.style.gridTemplateColumns = `repeat(${config.totalSeats}, 1fr)`;
-    seatsRow.innerHTML = Array.from({ length: config.totalSeats }, (_, i) => {
-      const isMe = i === config.mySeat;
-      const isActive = config.occupied[i] || isMe;
-      const isTurn = currentDeal && currentDeal.type === 'seat' && currentDeal.seat === i;
-      return `<button class="seat-btn ${isActive ? 'active' : ''} ${isMe ? 'me' : ''} ${isTurn ? 'turn' : ''}" onclick="toggleSeat(${i})">
-        ${isMe ? 'ME' : 'S' + (i + 1)}
-      </button>`;
-    }).join('');
-
-    // Dealer & My Hand Cards
+    // 1. Dealer Card Box
     const dEval = state.dealerCards.length ? evalHand(state.dealerCards) : null;
-    document.getElementById('dealerTotal').textContent = dEval ? (dEval.isSoft ? 'S' : '') + dEval.total : '—';
-    document.getElementById('dealerCards').innerHTML = state.dealerCards.map(c =>
-      `<span class="chip ${c === 'A' ? 'ace' : ''}">${c}</span>`
-    ).join('') || '<span style="font-size:11px;color:var(--muted);">Waiting...</span>';
-    document.getElementById('dealerBox').classList.toggle('turn-box',
-      (currentDeal && currentDeal.type === 'dealer') || (state.phase === 'ACTION' && state.actionTarget === 'DEALER')
-    );
+    const dTotalStr = dEval ? (dEval.isBust ? 'BUST' : (dEval.isSoft ? 'S' : '') + dEval.total) : '—';
+    const dActive = (currentDeal && currentDeal.type === 'dealer') || (state.phase === 'ACTION' && state.actionTarget === 'DEALER');
+    cardsHtml.push(`
+      <div class="player-box is-dealer ${dActive ? 'active-target' : ''}" onclick="setActionTarget('DEALER')">
+        <div class="pb-head">
+          <span>DEALER</span>
+          <span class="pb-total ${dEval && dEval.isBust ? 'bust' : ''}">${dTotalStr}</span>
+        </div>
+        <div class="pb-cards">${renderCardsHtml(state.dealerCards)}</div>
+      </div>
+    `);
 
+    // 2. Every Active Player Seat (Including ME)
+    activeSeats.forEach(sIdx => {
+      const isMe = sIdx === config.mySeat;
+      const isTurn = (currentDeal && currentDeal.type === 'seat' && currentDeal.seat === sIdx) ||
+                     (state.phase === 'ACTION' && ((isMe && state.actionTarget === 'ME') || (!isMe && state.actionTarget === 'SEAT_' + sIdx)));
+
+      if (isMe) {
+        const activeHand = state.myHands[state.activeHandIdx];
+        const mEval = activeHand.cards.length ? evalHand(activeHand.cards) : null;
+        const mTotalStr = mEval ? (mEval.isBust ? 'BUST' : (mEval.isBJ && state.myHands.length === 1 ? 'BJ' : (mEval.isSoft ? 'S' : '') + mEval.total)) : '—';
+        let splitHtml = '';
+        if (state.myHands.length > 1) {
+          splitHtml = `<div class="split-mini-tabs">` + state.myHands.map((h, i) => {
+            const ht = h.cards.length ? evalHand(h.cards).total : '-';
+            return `<span class="smt ${i === state.activeHandIdx ? 'on' : ''}" onclick="selectSplitHand(${i}, event)">H${i+1}:${ht}</span>`;
+          }).join('') + `</div>`;
+        }
+        cardsHtml.push(`
+          <div class="player-box is-me ${isTurn ? 'active-target' : ''}" onclick="setActionTarget('ME')">
+            <div class="pb-head">
+              <span>★ ME (S${sIdx + 1})</span>
+              <span class="pb-total ${mEval && mEval.isBust ? 'bust' : (mEval && mEval.isBJ && state.myHands.length === 1 ? 'bj' : '')}">${mTotalStr}</span>
+            </div>
+            ${splitHtml}
+            <div class="pb-cards">${renderCardsHtml(activeHand.cards)}</div>
+          </div>
+        `);
+      } else {
+        const pCards = state.seatCards[sIdx] || [];
+        const pEval = pCards.length ? evalHand(pCards) : null;
+        const pTotalStr = pEval ? (pEval.isBust ? 'BUST' : (pEval.isBJ ? 'BJ' : (pEval.isSoft ? 'S' : '') + pEval.total)) : '—';
+        cardsHtml.push(`
+          <div class="player-box ${isTurn ? 'active-target' : ''}" onclick="setActionTarget('SEAT_${sIdx}')">
+            <div class="pb-head">
+              <span>SEAT ${sIdx + 1}</span>
+              <span class="pb-total ${pEval && pEval.isBust ? 'bust' : (pEval && pEval.isBJ ? 'bj' : '')}">${pTotalStr}</span>
+            </div>
+            <div class="pb-cards">${renderCardsHtml(pCards)}</div>
+          </div>
+        `);
+      }
+    });
+
+    document.getElementById('tableGrid').innerHTML = cardsHtml.join('');
+
+    // Split & Undo button states
     const activeHand = state.myHands[state.activeHandIdx];
-    const mEval = activeHand.cards.length ? evalHand(activeHand.cards) : null;
-    document.getElementById('myHandLabel').textContent = `My Hand (S${config.mySeat + 1})`;
-    document.getElementById('myHandTotal').textContent = mEval ? (mEval.isSoft ? 'Soft ' : '') + mEval.total : '—';
-    document.getElementById('myCards').innerHTML = activeHand.cards.map(c =>
-      `<span class="chip ${c === 'A' ? 'ace' : ''}">${c}</span>`
-    ).join('') || '<span style="font-size:11px;color:var(--muted);">Waiting...</span>';
-    document.getElementById('myHandBox').classList.toggle('turn-box',
-      (currentDeal && currentDeal.isMe) || (state.phase === 'ACTION' && state.actionTarget === 'ME')
-    );
-
-    // Split Tabs
-    const splitTabs = document.getElementById('splitTabs');
-    if (state.myHands.length > 1) {
-      splitTabs.style.display = 'flex';
-      splitTabs.innerHTML = state.myHands.map((h, i) => {
-        const hev = h.cards.length ? evalHand(h.cards).total : '-';
-        return `<button class="split-tab ${i === state.activeHandIdx ? 'active' : ''}" onclick="selectSplitHand(${i})">H${i+1} (${hev})</button>`;
-      }).join('');
-    } else {
-      splitTabs.style.display = 'none';
-    }
-
-    // Split button availability
     const canSplitNow = state.phase === 'ACTION' &&
       activeHand.cards.length === 2 &&
       state.myHands.length < 4 &&
@@ -1334,19 +1483,23 @@
     document.getElementById('splitBtn').disabled = !canSplitNow;
     document.getElementById('undoBtn').disabled = undoStack.length === 0;
 
-    // Deal Prompt vs Route Bar
+    // Phase Bar
+    const phaseBar = document.getElementById('phaseBar');
     if (state.phase === 'DEAL' && currentDeal) {
-      document.getElementById('dealPrompt').style.display = 'flex';
-      document.getElementById('routeBar').style.display = 'none';
-      let who = currentDeal.type === 'dealer' ? 'DEALER UPCARD' : (currentDeal.isMe ? `YOU (S${currentDeal.seat + 1})` : `Seat ${currentDeal.seat + 1}`);
-      document.getElementById('dealPromptText').textContent = `PASS ${currentDeal.pass} → ${who}`;
-      document.getElementById('dealProgress').textContent = `${state.dealStep + 1} / ${q.length}`;
+      phaseBar.classList.remove('action-mode');
+      const who = currentDeal.type === 'dealer'
+        ? 'DEALER UPCARD'
+        : (currentDeal.isMe ? `★ YOU (S${currentDeal.seat + 1})` : `SEAT ${currentDeal.seat + 1}`);
+      document.getElementById('phaseText').textContent = `DEAL PASS ${currentDeal.pass} → ${who}`;
+      document.getElementById('phaseSub').textContent = `${state.dealStep + 1} / ${q.length}`;
     } else {
-      document.getElementById('dealPrompt').style.display = 'none';
-      document.getElementById('routeBar').style.display = 'grid';
-      ['TABLE', 'ME', 'DEALER'].forEach(t => {
-        document.getElementById('route' + t).classList.toggle('active', state.actionTarget === t);
-      });
+      phaseBar.classList.add('action-mode');
+      let targetName = 'MY HAND';
+      if (state.actionTarget === 'DEALER') targetName = 'DEALER DRAW';
+      else if (state.actionTarget.startsWith('SEAT_')) targetName = 'SEAT ' + (parseInt(state.actionTarget.split('_')[1], 10) + 1) + ' HIT';
+      else targetName = `★ MY HAND (S${config.mySeat + 1})`;
+      document.getElementById('phaseText').textContent = `HIT TARGET: ${targetName}`;
+      document.getElementById('phaseSub').textContent = 'Tap any seat box to switch';
     }
   }
 
@@ -1360,6 +1513,8 @@
     else if (k === 'Z' || e.key === 'Backspace') undo();
   });
 
+  // Boot toast on initial open
+  showToast(`▶ ROUND #1 READY — BET ₱${getRecommendedBet(0).amount}`);
   render();
 </script>
 </body>
